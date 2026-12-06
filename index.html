@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CD4+ T Helper Cells &amp; Immune Effector Modules</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            type1: '#2563eb',
+            type2: '#059669',
+            type3: '#d97706',
+            tfh: '#7c3aed',
+            treg: '#475569',
+            cyto: '#e11d48',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .tab-panel {
+      animation: fadeIn 0.22s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .flip-card-content {
+      transition: all 0.2s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 antialiased">
+
+  <!-- Top Header & Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center font-bold text-sm shadow-sm shrink-0">
+            CD4+
+          </div>
+          <div>
+            <h1 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 leading-tight">
+              CD4<sup>+</sup> T Helper Cells &amp; Immune Effector Modules
+            </h1>
+            <p class="text-xs text-slate-500 font-medium">
+              Interactive Immunology Study Tool &bull; Lecture Module 3.2
+            </p>
+          </div>
+        </div>
+
+        <!-- 5 Module Tabs -->
+        <nav aria-label="Main Modules" class="flex flex-wrap gap-1.5" id="main-nav">
+          <button data-tab="mod1" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors bg-slate-900 text-white shadow-sm">
+            1. Differentiation Lab
+          </button>
+          <button data-tab="mod2" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors text-slate-600 hover:bg-slate-100">
+            2. Effector Modules
+          </button>
+          <button data-tab="mod3" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors text-slate-600 hover:bg-slate-100">
+            3. Signaling &amp; ILCs
+          </button>
+          <button data-tab="mod4" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors text-slate-600 hover:bg-slate-100">
+            4. Chemokine Network
+          </button>
+          <button data-tab="mod5" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors text-slate-600 hover:bg-slate-100">
+            5. Self-Assessment Quiz
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Color Legend Strip -->
+  <div class="bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs font-medium text-slate-600">
+      <span class="uppercase tracking-wider text-[11px] font-bold text-slate-400">Module Color Key:</span>
+      <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#2563eb]"></span>Type 1 / T<sub>H</sub>1 / ILC1</span>
+      <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#059669]"></span>Type 2 / T<sub>H</sub>2 / ILC2</span>
+      <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#d97706]"></span>Type 3 / T<sub>H</sub>17 / ILC3</span>
+      <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#7c3aed]"></span>T<sub>FH</sub></span>
+      <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#475569]"></span>T<sub>reg</sub></span>
+      <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#e11d48]"></span>Cytotoxic / NK / CTL</span>
+    </div>
+  </div>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ========================================================= -->
+    <!-- MODULE 1: DIFFERENTIATION LAB                             -->
+    <!-- ========================================================= -->
+    <section id="mod1" class="tab-panel space-y-6">
+      <!-- Core Principle Banner -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="space-y-1 max-w-3xl">
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-1 rounded-md">
+            Module 1 &bull; CD4<sup>+</sup> T Cell Fate Determination
+          </div>
+          <p class="text-sm sm:text-base text-slate-700 leading-relaxed pt-1">
+            <strong>CD4 T cells recognize peptide + MHC class II.</strong> Different cytokines (and activation of transcription factors) determine the fate of CD4 T cells. The cytokine pattern is defined by <strong>pathogen&ndash;innate immune system interaction</strong>.
+          </p>
+        </div>
+
+        <!-- Mode Toggle -->
+        <div class="inline-flex rounded-xl bg-slate-100 p-1 self-start lg:self-center shrink-0 border border-slate-200">
+          <button id="btn-explore-mode" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-900 shadow-sm transition-all">
+            Explore Mode
+          </button>
+          <button id="btn-challenge-mode" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all">
+            Pathogen Match Challenge
+          </button>
+        </div>
+      </div>
+
+      <!-- EXPLORE MODE -->
+      <div id="mod1-explore" class="space-y-6">
+        <!-- Naive T Cell Origin Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-16 h-16 rounded-full bg-sky-100 border-4 border-sky-500 flex items-center justify-center font-bold text-sky-900 text-lg shrink-0 shadow-inner">
+                T<sub>N</sub>
+              </div>
+              <div>
+                <h2 class="text-base sm:text-lg font-bold text-slate-900">Naive CD4<sup>+</sup> T Cell (T<sub>N</sub>)</h2>
+                <p class="text-xs sm:text-sm text-slate-600">Recognizes antigen (peptide + MHC class II) via TCR and differentiates based on polarizing cytokines.</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700">Surface: TCR</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700">Surface: CD62L</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700">Surface: CCR7</span>
+            </div>
+          </div>
+
+          <!-- Subset Selector Buttons -->
+          <div class="mt-5 pt-5 border-t border-slate-100">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Select an Effector CD4<sup>+</sup> T Cell Subset to Inspect Pathway:</p>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5" id="subset-buttons">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Dynamic Pathway Flow Display -->
+        <div id="subset-detail-container" class="bg-white rounded-2xl border-2 p-5 sm:p-6 shadow-sm transition-colors">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- PATHOGEN MATCH CHALLENGE MODE -->
+      <div id="mod1-challenge" class="hidden space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm max-w-4xl mx-auto">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+            <div>
+              <h2 class="text-lg font-bold text-slate-900">Pathogen Match Challenge</h2>
+              <p class="text-xs sm:text-sm text-slate-500">Match the pathogen or antigen target to the correct T helper subset, transcription factor, and signature cytokine.</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="px-3.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs sm:text-sm font-bold">
+                Streak: <span id="challenge-streak">0</span>
+              </div>
+              <div class="px-3.5 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 text-xs sm:text-sm font-semibold">
+                Case <span id="challenge-num">1</span> / <span id="challenge-total">6</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Prompt Box -->
+          <div class="my-6 p-5 rounded-xl bg-slate-900 text-white">
+            <div class="text-xs uppercase tracking-wider text-slate-400 font-semibold mb-1">Target Antigen / Pathogen</div>
+            <div id="challenge-prompt" class="text-lg sm:text-xl font-bold"></div>
+          </div>
+
+          <!-- 3 Selection Steps -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">1. T Helper Subset</label>
+              <div id="challenge-opts-subset" class="space-y-2"></div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">2. Transcription Factor</label>
+              <div id="challenge-opts-tf" class="space-y-2"></div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">3. Signature Cytokine(s)</label>
+              <div id="challenge-opts-cyto" class="space-y-2"></div>
+            </div>
+          </div>
+
+          <!-- Action & Feedback -->
+          <div class="mt-6 pt-5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div id="challenge-feedback" class="text-sm font-medium min-h-[24px]"></div>
+            <div class="flex gap-2 shrink-0">
+              <button id="btn-check-challenge" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition-colors shadow-sm">
+                Check Answer
+              </button>
+              <button id="btn-next-challenge" class="hidden px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition-colors shadow-sm">
+                Next Case &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 2: EFFECTOR MODULES & MECHANISMS                   -->
+    <!-- ========================================================= -->
+    <section id="mod2" class="tab-panel hidden space-y-6">
+      <!-- Sub-Navigation Pills -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Module 2</div>
+          <h2 class="text-lg font-bold text-slate-900">Effector Modules &amp; Mechanisms</h2>
+        </div>
+        <div class="flex flex-wrap gap-2" id="mod2-subnav">
+          <button data-sub="steps" class="sub2-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white transition-all">
+            Sequential Steps
+          </button>
+          <button data-sub="type1" class="sub2-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition-all">
+            Type 1: T<sub>H</sub>1 &amp; M1
+          </button>
+          <button data-sub="type2" class="sub2-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition-all">
+            Type 2: T<sub>H</sub>2 &amp; M2
+          </button>
+          <button data-sub="type3" class="sub2-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-amber-50 hover:text-amber-700 transition-all">
+            Type 3: T<sub>H</sub>17
+          </button>
+        </div>
+      </div>
+
+      <!-- SUB-PANEL 2.1: SEQUENTIAL STEPS -->
+      <div id="sub2-steps" class="sub2-panel space-y-5">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">Sequential Steps of the Immune Response</h3>
+              <p class="text-xs sm:text-sm text-slate-600">Physical barrier &rarr; Antimicrobials &rarr; Innate immunity &rarr; Adaptive immunity</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="step-prev" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+                &larr; Previous
+              </button>
+              <button id="step-next" class="px-3 py-1.5 rounded-lg bg-slate-900 text-xs font-semibold text-white hover:bg-slate-800">
+                Next Step &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- 4 Step Selector Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6" id="seq-steps-grid">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Active Step Detail -->
+          <div id="seq-step-detail" class="rounded-xl bg-slate-50 border border-slate-200 p-5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-PANEL 2.2: TYPE 1 (TH1 & M1) -->
+      <div id="sub2-type1" class="sub2-panel hidden space-y-6">
+        <!-- Context + 2-Signal M1 Activation Simulator -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 bg-white rounded-2xl border border-blue-200 p-6 shadow-sm space-y-4">
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 text-xs font-bold uppercase tracking-wider">
+              Type 1 Immunity &bull; Intracellular Pathogens
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">T<sub>H</sub>1 Cells &amp; Classical (M1) Macrophages</h3>
+            <ul class="space-y-2.5 text-sm text-slate-700 list-disc pl-5">
+              <li>Macrophages constantly phagocytose microorganisms and eliminate them in phagolysosomes.</li>
+              <li>Some microorganisms (<strong>Salmonella, Leishmania, Mycobacterium, Candida</strong>) can survive in the phagosome, prevent fusion with lysosomes, or escape into the cytoplasm.</li>
+              <li>Antigens from these pathogens are presented on <strong>MHC II</strong> and activate <strong>T<sub>H</sub>1 cells</strong>.</li>
+              <li>Macrophages activated by T<sub>H</sub>1 are called <strong>M1 macrophages</strong> (classically activated macrophages).</li>
+            </ul>
+          </div>
+
+          <!-- Interactive 2-Signal Simulator -->
+          <div class="lg:col-span-7 bg-white rounded-2xl border-2 border-blue-200 p-6 shadow-sm flex flex-col justify-between">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">Interactive 2-Signal M1 Activation Simulator</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                Macrophages require <strong>2 signals</strong> from T<sub>H</sub>1 cells to become classically activated (M1). Toggle both signals below:
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-5">
+                <button id="toggle-sig1" class="p-4 rounded-xl border-2 border-slate-200 bg-slate-50 text-left transition-all hover:border-blue-400">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Signal 1</span>
+                    <span id="badge-sig1" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-200 text-slate-600">OFF</span>
+                  </div>
+                  <div class="font-bold text-slate-900 text-sm">Co-stimulation</div>
+                  <div class="text-xs text-slate-600 mt-0.5">CD40L (T<sub>H</sub>1) &harr; CD40 (Macrophage)</div>
+                </button>
+
+                <button id="toggle-sig2" class="p-4 rounded-xl border-2 border-slate-200 bg-slate-50 text-left transition-all hover:border-blue-400">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Signal 2</span>
+                    <span id="badge-sig2" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-200 text-slate-600">OFF</span>
+                  </div>
+                  <div class="font-bold text-slate-900 text-sm">Soluble Mediator</div>
+                  <div class="text-xs text-slate-600 mt-0.5">IFN-&gamma; &rarr; IFN-&gamma; receptor</div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Macrophage Status Output -->
+            <div id="m1-sim-status" class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm transition-all">
+              <div class="font-bold">Status: Infected Macrophage (Unactivated)</div>
+              <p class="text-xs mt-1">Intracellular microbes survive inside phagosomes. Provide BOTH Signal 1 (CD40/CD40L) and Signal 2 (IFN-&gamma;) to activate M1 killing.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6-Card TH1 Effector Function Grid -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">T<sub>H</sub>1 Effector Functions in Intracellular Bacterial Infections</h3>
+              <p class="text-xs sm:text-sm text-slate-500">Click each card to reveal its mechanism and immunological outcome.</p>
+            </div>
+            <button id="reveal-all-th1" class="text-xs font-semibold text-blue-600 hover:text-blue-800 underline">Reveal All</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="th1-cards-grid">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Case Study: Mycobacterium tuberculosis & The Granuloma -->
+        <div class="bg-slate-900 text-white rounded-2xl p-6 shadow-sm space-y-5">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-700 pb-4">
+            <div>
+              <span class="inline-block px-2.5 py-1 rounded-md bg-blue-600 text-xs font-bold uppercase tracking-wider mb-2">Clinical Case Study</span>
+              <h3 class="text-lg sm:text-xl font-bold"><em>Mycobacterium tuberculosis</em> &amp; The Granuloma</h3>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <div class="bg-slate-800 border border-slate-700 rounded-xl px-4 py-2">
+                <div class="text-lg font-extrabold text-blue-400">10.6 million</div>
+                <div class="text-[11px] text-slate-300">Fell ill with TB in 2021</div>
+              </div>
+              <div class="bg-slate-800 border border-slate-700 rounded-xl px-4 py-2">
+                <div class="text-lg font-extrabold text-rose-400">1.6 million</div>
+                <div class="text-[11px] text-slate-300">Died from TB in 2021</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 text-sm text-slate-200">
+            <div class="space-y-3">
+              <h4 class="font-bold text-white text-base">Pathogenesis &amp; Structure</h4>
+              <ul class="space-y-2 list-disc pl-5 text-slate-300">
+                <li><em>M. tuberculosis</em> can survive phagocytosis and is only <strong>partially eliminated by M1</strong> macrophages.</li>
+                <li><strong>T<sub>H</sub>1 and M1</strong> keep being recruited and activated to prevent spread of the pathogen, forming an immunological structure known as a <strong>granuloma</strong>.</li>
+                <li>The <strong>center of the granuloma</strong> is composed of bacteria and apoptotic cells (<strong>caseous necrosis</strong>).</li>
+                <li>Formation of granulomas causes a <strong>constant low level of inflammation</strong>.</li>
+              </ul>
+            </div>
+            <div class="space-y-3">
+              <h4 class="font-bold text-white text-base">Cellular Constituents of the Tuberculous Granuloma</h4>
+              <p class="text-xs text-slate-400">Click any constituent to highlight its role/presence in the granuloma structure:</p>
+              <div class="flex flex-wrap gap-2" id="granuloma-chips">
+                <!-- Populated by JS -->
+              </div>
+              <div id="granuloma-info" class="p-3 rounded-xl bg-slate-800 border border-slate-700 text-xs text-slate-200 min-h-[48px]">
+                Select a cell type above to inspect its inclusion in the tuberculous granuloma.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-PANEL 2.3: TYPE 2 (TH2 & M2) -->
+      <div id="sub2-type2" class="sub2-panel hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 bg-white rounded-2xl border border-emerald-200 p-6 shadow-sm space-y-3">
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 text-xs font-bold uppercase tracking-wider">
+              Type 2 Immunity &bull; Helminths &amp; Mucosal Immunity
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">T<sub>H</sub>2 Cells &amp; Macro-Parasites</h3>
+            <ul class="space-y-2 text-sm text-slate-700 list-disc pl-5">
+              <li>Important in the elimination of pathogens <strong>too big to be phagocytosed</strong> (helminths, worms, parasites ranging from <strong>1 mm to &gt;1 m</strong>).</li>
+              <li>Helminths are detected by innate immune cells (macrophages, dendritic cells) and non-immune cells that recruit T<sub>H</sub>2 to the site of infection.</li>
+              <li>Functions of T<sub>H</sub>2: <strong>elimination of parasite</strong> and/or <strong>tissue repair and tissue remodeling</strong>.</li>
+            </ul>
+          </div>
+
+          <!-- M1 vs M2 Comparison Card -->
+          <div class="lg:col-span-7 bg-white rounded-2xl border-2 border-emerald-200 p-6 shadow-sm space-y-4">
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">Alternatively Activated (M2) Macrophages vs. M1</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl bg-blue-50/70 border border-blue-200">
+                <div class="text-xs font-bold uppercase text-blue-700 mb-1">M1 (Classically Activated)</div>
+                <p class="text-xs text-slate-700 leading-relaxed">
+                  Activated by <strong>T<sub>H</sub>1</strong> via <strong>IFN-&gamma; + CD40L</strong>. Specialized for intracellular pathogen killing.
+                </p>
+              </div>
+              <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200">
+                <div class="text-xs font-bold uppercase text-emerald-700 mb-1">M2 (Alternatively Activated)</div>
+                <p class="text-xs text-slate-700 leading-relaxed">
+                  Activated by <strong>T<sub>H</sub>2</strong> via <strong>IL-4 &amp; IL-13</strong>. Important in helminth elimination and promoting <strong>tissue homeostasis (remodeling &amp; repair)</strong>.
+                </p>
+              </div>
+            </div>
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">M2 Macrophage Associated Molecules (Slide):</div>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-900 text-xs font-semibold">MHC class II</span>
+                <span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-900 text-xs font-semibold">IL-4R&alpha;</span>
+                <span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-900 text-xs font-semibold">Arginase-1</span>
+                <span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-900 text-xs font-semibold">Ornithine</span>
+                <span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-900 text-xs font-semibold">Proline</span>
+                <span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-900 text-xs font-semibold">IL-1RA</span>
+                <span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-900 text-xs font-semibold">Decoy IL-1RII</span>
+                <span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-900 text-xs font-semibold">CCL17, 18, 22</span>
+                <span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-900 text-xs font-semibold">TGF-&beta;</span>
+                <span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-900 text-xs font-semibold">IL-10</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5-Card TH2 Effector Function Grid -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">T<sub>H</sub>2 Cell Effector Functions in Helminth Infections</h3>
+              <p class="text-xs sm:text-sm text-slate-500">Click each card to reveal its mechanism and outcome.</p>
+            </div>
+            <button id="reveal-all-th2" class="text-xs font-semibold text-emerald-700 hover:text-emerald-900 underline">Reveal All</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="th2-cards-grid">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-PANEL 2.4: TYPE 3 (TH17) -->
+      <div id="sub2-type3" class="sub2-panel hidden space-y-6">
+        <div class="bg-white rounded-2xl border border-amber-200 p-6 shadow-sm">
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-amber-50 text-amber-800 text-xs font-bold uppercase tracking-wider mb-2">
+            Type 3 Immunity &bull; Extracellular Bacteria &amp; Fungi
+          </div>
+          <h3 class="text-lg font-bold text-slate-900">T<sub>H</sub>17 Cells &amp; Neutrophil Recruitment</h3>
+          <p class="text-sm text-slate-700 mt-1">
+            Involved in the elimination of <strong>extracellular bacteria</strong> (e.g., <em>Klebsiella pneumoniae</em>) and <strong>fungi</strong> (<em>Candida albicans</em>). Main cells are <strong>T<sub>H</sub>17</strong> and <strong>neutrophils</strong>. <em>T<sub>H</sub>17 cells are so called because they are the only T cells capable of producing IL-17.</em>
+          </p>
+        </div>
+
+        <!-- 5-Card TH17 Effector Function Grid -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">T<sub>H</sub>17 Effector Functions in Extracellular Bacterial Infections</h3>
+              <p class="text-xs sm:text-sm text-slate-500">Click each card to reveal its mechanism and outcome.</p>
+            </div>
+            <button id="reveal-all-th17" class="text-xs font-semibold text-amber-700 hover:text-amber-900 underline">Reveal All</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="th17-cards-grid">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 3: SIGNALING & INNATE PARALLELS                    -->
+    <!-- ========================================================= -->
+    <section id="mod3" class="tab-panel hidden space-y-8">
+      <!-- SECTION A: IL-12 vs IL-23 -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Section A &bull; Differentiation &amp; Maintenance</span>
+            <h2 class="text-lg font-bold text-slate-900">IL-12 vs. IL-23 Subunit &amp; Receptor Switcher</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              Signals for differentiation are also necessary for effector functions and are key to maintaining a T<sub>H</sub>1 or T<sub>H</sub>17 response.
+            </p>
+          </div>
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200 self-start">
+            <button id="btn-il12" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-[#2563eb] text-white shadow-sm transition-all">
+              IL-12 (T<sub>H</sub>1)
+            </button>
+            <button id="btn-il23" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition-all">
+              IL-23 (T<sub>H</sub>17)
+            </button>
+          </div>
+        </div>
+
+        <div id="il-switcher-display" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- SECTION B: ANTIGEN-INDEPENDENT ACTIVATION -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Section B &bull; Innate-Like Behavior</span>
+          <h2 class="text-lg font-bold text-slate-900">Antigen-Independent (TCR-Free) Activation of T<sub>H</sub> Cells</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1 max-w-4xl">
+            Simultaneous activation of <strong>STATs</strong> and <strong>NF-&kappa;B</strong> can lead to activation of T<sub>H</sub> cells <strong>without antigen recognition</strong> (similar to ILCs). This allows immune response amplification where T<sub>H</sub> cells behave more like innate immune cells than adaptive immune cells. The mechanism is not entirely defined, and it could be a way to <strong>quickly reactivate memory T cells</strong>.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="rounded-xl border-2 border-blue-200 bg-blue-50/40 p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-lg bg-[#2563eb] text-white text-xs font-bold">T<sub>H</sub>1</span>
+              <span class="text-xs font-semibold text-slate-500">TCR not required</span>
+            </div>
+            <div class="text-sm font-semibold text-slate-800">
+              IL-12 <span class="text-xs font-normal text-slate-500">(IL-12R)</span> + IL-18 <span class="text-xs font-normal text-slate-500">(IL-18R)</span>
+            </div>
+            <div class="pt-2 border-t border-blue-200/70 text-sm font-bold text-blue-800">
+              &rarr; Produces IFN-&gamma;
+            </div>
+          </div>
+
+          <div class="rounded-xl border-2 border-emerald-200 bg-emerald-50/40 p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-lg bg-[#059669] text-white text-xs font-bold">T<sub>H</sub>2</span>
+              <span class="text-xs font-semibold text-slate-500">TCR not required</span>
+            </div>
+            <div class="text-sm font-semibold text-slate-800">
+              TSLP <span class="text-xs font-normal text-slate-500">(TSLPR)</span> + IL-33 <span class="text-xs font-normal text-slate-500">(IL-33R)</span>
+            </div>
+            <div class="pt-2 border-t border-emerald-200/70 text-sm font-bold text-emerald-800">
+              &rarr; Produces IL-5, IL-13
+            </div>
+          </div>
+
+          <div class="rounded-xl border-2 border-amber-200 bg-amber-50/40 p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-lg bg-[#d97706] text-white text-xs font-bold">T<sub>H</sub>17</span>
+              <span class="text-xs font-semibold text-slate-500">TCR not required</span>
+            </div>
+            <div class="text-sm font-semibold text-slate-800">
+              IL-23 <span class="text-xs font-normal text-slate-500">(IL-23R)</span> + IL-1 <span class="text-xs font-normal text-slate-500">(IL-1R)</span>
+            </div>
+            <div class="pt-2 border-t border-amber-200/70 text-sm font-bold text-amber-800">
+              &rarr; Produces IL-17, IL-22
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION C: TH CELLS VS ILCS -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Section C &bull; Innate Counterparts</span>
+          <h2 class="text-lg font-bold text-slate-900">T<sub>H</sub> / Effector T Cells vs. Innate Lymphoid Cells (ILCs)</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1 max-w-4xl">
+            All that was said about T<sub>H</sub> cells can also be applied to groups of Innate Lymphoid Cells (ILCs): <strong>T<sub>H</sub>1 &rarr; ILC1</strong>, <strong>T<sub>H</sub>2 &rarr; ILC2</strong>, <strong>T<sub>H</sub>17 &rarr; ILC3</strong>. ILCs <strong>do not express TCRs or immunoglobulin</strong>. They either recognize pathogens with PRRs or (more often) are activated by cytokines produced by innate immune cells.
+          </p>
+        </div>
+
+        <div class="space-y-4" id="ilc-comparison-list">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 4: CHEMOKINE TRAFFIC NETWORK                       -->
+    <!-- ========================================================= -->
+    <section id="mod4" class="tab-panel hidden space-y-6">
+      <!-- Principles & Spotlight -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-3">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Module 4 &bull; Immune Cell Trafficking</div>
+          <h2 class="text-lg font-bold text-slate-900">Chemokine Gradients &amp; Receptor Specificity</h2>
+          <p class="text-sm text-slate-700">
+            Traffic of immune cells through the body is dictated by <strong>chemokine gradients</strong>. Different subsets of T cells express different chemokine receptors.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+            <div class="p-3 rounded-xl bg-rose-50 border border-rose-200">
+              <div class="text-xs font-bold text-rose-800">Red: Pro-inflammatory</div>
+              <p class="text-[11px] text-rose-700 mt-0.5">Produced by immune and non-immune cells in response to infection/inflammation.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+              <div class="text-xs font-bold text-emerald-800">Green: Homeostatic</div>
+              <p class="text-[11px] text-emerald-700 mt-0.5">Constitutively expressed in lymphoid tissues (e.g., follicular zone DCs).</p>
+            </div>
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+              <div class="text-xs font-bold text-amber-800">Yellow: Mixed Function</div>
+              <p class="text-[11px] text-amber-700 mt-0.5">Chemokines with mixed homeostatic and inflammatory roles.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-purple-900 text-white rounded-2xl p-6 shadow-sm flex flex-col justify-center space-y-2">
+          <span class="inline-block self-start px-2.5 py-1 rounded-md bg-purple-700 text-xs font-bold uppercase tracking-wider">Spotlight Example</span>
+          <h3 class="text-base sm:text-lg font-bold">T<sub>FH</sub> Retention in the Follicular Zone</h3>
+          <p class="text-sm text-purple-100 leading-relaxed">
+            <strong>T<sub>FH</sub> cells</strong> express <strong>CXCR5</strong>, allowing them to remain in the follicular zone due to the gradient of <strong>CXCL13</strong> (a homeostatic chemokine) produced by <strong>follicular dendritic cells (DCs)</strong>.
+          </p>
+        </div>
+      </div>
+
+      <!-- Filterable & Searchable Directory -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex flex-wrap gap-2" id="chemokine-filters">
+            <button data-filter="all" class="chem-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white">All</button>
+            <button data-filter="inflammatory" class="chem-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100">Pro-inflammatory</button>
+            <button data-filter="homeostatic" class="chem-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100">Homeostatic</button>
+            <button data-filter="mixed" class="chem-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100">Mixed Function</button>
+          </div>
+
+          <div class="w-full md:w-72">
+            <input type="text" id="chemokine-search" placeholder="Search chemokine, receptor, or cell..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900" />
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500 bg-slate-50">
+                <th class="py-3 px-4 font-bold rounded-tl-lg">Chemokine(s)</th>
+                <th class="py-3 px-4 font-bold">Receptor</th>
+                <th class="py-3 px-4 font-bold">Main Target Cell(s)</th>
+                <th class="py-3 px-4 font-bold rounded-tr-lg">Category</th>
+              </tr>
+            </thead>
+            <tbody id="chemokine-table-body" class="divide-y divide-slate-100 text-sm">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 5: SELF-ASSESSMENT QUIZ                            -->
+    <!-- ========================================================= -->
+    <section id="mod5" class="tab-panel hidden">
+      <div class="max-w-3xl mx-auto bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Module 5 &bull; Knowledge Check</div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900">Self-Assessment Quiz (12 Questions)</h2>
+          </div>
+          <div class="text-xs sm:text-sm font-bold text-slate-700 bg-slate-100 px-3.5 py-1.5 rounded-xl">
+            Score: <span id="quiz-score">0</span> / 12
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+          <div id="quiz-progress-bar" class="bg-slate-900 h-2.5 rounded-full transition-all duration-300" style="width: 8.33%"></div>
+        </div>
+
+        <!-- Question Container -->
+        <div id="quiz-active-area" class="space-y-5">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-400" id="quiz-q-counter">Question 1 of 12</div>
+          <h3 id="quiz-question-text" class="text-base sm:text-lg font-bold text-slate-900 leading-snug"></h3>
+          <div id="quiz-options" class="space-y-2.5"></div>
+          <div id="quiz-explanation" class="hidden p-4 rounded-xl text-sm leading-relaxed"></div>
+          <div class="flex justify-end pt-2">
+            <button id="quiz-next-btn" class="hidden px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition-colors">
+              Next Question &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- Final Summary Container -->
+        <div id="quiz-summary-area" class="hidden text-center py-6 space-y-4">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-slate-900 text-white flex items-center justify-center text-2xl font-extrabold" id="quiz-final-percent">
+            100%
+          </div>
+          <h3 class="text-xl font-bold text-slate-900">Quiz Complete!</h3>
+          <p id="quiz-final-message" class="text-sm text-slate-600 max-w-md mx-auto"></p>
+          <button id="quiz-retake-btn" class="px-6 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition-colors shadow-sm">
+            Retake Quiz
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Subtle Footer -->
+  <footer class="border-t border-slate-200 bg-white mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>CD4<sup>+</sup> T Helper Cells &amp; Immune Effector Modules &bull; Strictly aligned with lecture slides</span>
+      <span class="font-medium text-slate-400">Single-file HTML app ready for GitHub Pages</span>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- VANILLA JAVASCRIPT APPLICATION LOGIC                      -->
+  <!-- ========================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------------------------------------------------------
+       * 1. TOP-LEVEL TAB NAVIGATION
+       * --------------------------------------------------------- */
+      const navBtns = document.querySelectorAll('.nav-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+
+      navBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-tab');
+          navBtns.forEach(b => {
+            b.classList.remove('bg-slate-900', 'text-white', 'shadow-sm');
+            b.classList.add('text-slate-600', 'hover:bg-slate-100');
+          });
+          btn.classList.add('bg-slate-900', 'text-white', 'shadow-sm');
+          btn.classList.remove('text-slate-600', 'hover:bg-slate-100');
+
+          tabPanels.forEach(panel => {
+            panel.classList.toggle('hidden', panel.id !== target);
+          });
+        });
+      });
+
+      /* ---------------------------------------------------------
+       * 2. MODULE 1: DIFFERENTIATION LAB DATA & LOGIC
+       * --------------------------------------------------------- */
+      const subsetsData = [
+        {
+          id: 'th1',
+          label: 'T<sub>H</sub>1',
+          name: 'T<sub>H</sub>1 Cells (Type 1)',
+          color: '#2563eb',
+          bgLight: 'bg-blue-50',
+          borderCol: 'border-[#2563eb]',
+          textCol: 'text-[#2563eb]',
+          polarizing: 'IFN-&gamma;, IL-12 (also IFN-&alpha;/&beta; in Type 1 module)',
+          tf: 'Tbet',
+          receptors: 'CCR5, CXCR3',
+          cytokines: 'IFN-&gamma;',
+          targets: 'Macrophage (enhances killing &rarr; dead intracellular bacteria)',
+          pathogens: 'Microbes that resist macrophage killing (e.g., Mycobacteria, Listeria, Leishmania, Pneumocystis; also Salmonella, Candida in phagosome survival context)'
+        },
+        {
+          id: 'th2',
+          label: 'T<sub>H</sub>2',
+          name: 'T<sub>H</sub>2 Cells (Type 2)',
+          color: '#059669',
+          bgLight: 'bg-emerald-50',
+          borderCol: 'border-[#059669]',
+          textCol: 'text-[#059669]',
+          polarizing: 'IL-4',
+          tf: 'GATA3',
+          receptors: 'CCR4, CRTH2',
+          cytokines: 'IL-4, IL-5, IL-13',
+          targets: 'Goblet cell (mucus), eosinophil, mast cell, basophil (and M2 macrophage)',
+          pathogens: 'Helminth parasites, extracellular bacteria'
+        },
+        {
+          id: 'th17',
+          label: 'T<sub>H</sub>17',
+          name: 'T<sub>H</sub>17 Cells (Type 3)',
+          color: '#d97706',
+          bgLight: 'bg-amber-50',
+          borderCol: 'border-[#d97706]',
+          textCol: 'text-[#d97706]',
+          polarizing: 'IL-6, TGF-&beta;, IL-23, IL-1',
+          tf: 'ROR&gamma;t (and AHR+)',
+          receptors: 'CCR6',
+          cytokines: 'IL-17, IL-22 (Note: T<sub>H</sub>17 are so called because they are the only T cells capable of producing IL-17)',
+          targets: 'Bone marrow (G-CSF), stromal cells (chemokines), epithelial cells (antimicrobial peptides) &rarr; Neutrophils',
+          pathogens: 'Extracellular bacteria (e.g., Klebsiella pneumoniae), Fungi (Candida albicans)'
+        },
+        {
+          id: 'tfh',
+          label: 'T<sub>FH</sub>',
+          name: 'T<sub>FH</sub> Cells',
+          color: '#7c3aed',
+          bgLight: 'bg-purple-50',
+          borderCol: 'border-[#7c3aed]',
+          textCol: 'text-[#7c3aed]',
+          polarizing: 'IL-6?',
+          tf: 'Bcl-6',
+          receptors: 'CXCR5',
+          cytokines: 'IL-21',
+          targets: 'B cell &rarr; plasma cell (IgM &rarr; IgG; isotype switching, affinity maturation)',
+          pathogens: 'Nearly all microbes'
+        },
+        {
+          id: 'treg',
+          label: 'T<sub>reg</sub>',
+          name: 'T<sub>reg</sub> Cells',
+          color: '#475569',
+          bgLight: 'bg-slate-100',
+          borderCol: 'border-[#475569]',
+          textCol: 'text-[#475569]',
+          polarizing: 'Differentiation fate driven by specific cytokine environment',
+          tf: 'N/A in slide',
+          receptors: 'N/A in slide',
+          cytokines: 'TGF-&beta;, IL-10',
+          targets: 'Conventional dendritic cell / CD4 T cell &rarr; Lack of T-cell activation',
+          pathogens: 'Self and microbiome-derived'
+        }
+      ];
+
+      let activeSubsetId = 'th1';
+      const subsetBtnsContainer = document.getElementById('subset-buttons');
+      const subsetDetailContainer = document.getElementById('subset-detail-container');
+
+      function renderSubsetButtons() {
+        subsetBtnsContainer.innerHTML = subsetsData.map(s => {
+          const isActive = s.id === activeSubsetId;
+          return `
+            <button data-subset="${s.id}" class="subset-btn px-3 py-2.5 rounded-xl text-sm font-bold border-2 transition-all ${
+              isActive
+                ? 'text-white shadow-sm'
+                : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+            }" style="${isActive ? `background-color:${s.color}; border-color:${s.color};` : ''}">
+              ${s.label}
+            </button>
+          `;
+        }).join('');
+
+        subsetBtnsContainer.querySelectorAll('.subset-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeSubsetId = btn.getAttribute('data-subset');
+            renderSubsetButtons();
+            renderSubsetDetail();
+          });
+        });
+      }
+
+      function renderSubsetDetail() {
+        const s = subsetsData.find(item => item.id === activeSubsetId);
+        subsetDetailContainer.style.borderColor = s.color;
+        subsetDetailContainer.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+            <h3 class="text-lg sm:text-xl font-extrabold" style="color:${s.color}">${s.name}</h3>
+            <span class="px-3 py-1 rounded-full text-xs font-bold text-white" style="background-color:${s.color}">
+              Master TF: ${s.tf}
+            </span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">1. Polarizing Signals</div>
+              <div class="text-sm font-semibold text-slate-900">${s.polarizing}</div>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">2. Transcription Factor</div>
+              <div class="text-sm font-semibold text-slate-900">${s.tf}</div>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">3. Chemokine Receptors</div>
+              <div class="text-sm font-semibold text-slate-900">${s.receptors}</div>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">4. Major Effector Cytokines</div>
+              <div class="text-sm font-semibold text-slate-900">${s.cytokines}</div>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">5. Immune Cells Targeted</div>
+              <div class="text-sm font-semibold text-slate-900">${s.targets}</div>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">6. Antigens / Pathogens Targeted</div>
+              <div class="text-sm font-semibold text-slate-900">${s.pathogens}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      renderSubsetButtons();
+      renderSubsetDetail();
+
+      // Mode Toggle (Explore vs Challenge)
+      const btnExplore = document.getElementById('btn-explore-mode');
+      const btnChallenge = document.getElementById('btn-challenge-mode');
+      const exploreDiv = document.getElementById('mod1-explore');
+      const challengeDiv = document.getElementById('mod1-challenge');
+
+      btnExplore.addEventListener('click', () => {
+        btnExplore.classList.add('bg-white', 'text-slate-900', 'shadow-sm');
+        btnExplore.classList.remove('text-slate-600');
+        btnChallenge.classList.remove('bg-white', 'text-slate-900', 'shadow-sm');
+        btnChallenge.classList.add('text-slate-600');
+        exploreDiv.classList.remove('hidden');
+        challengeDiv.classList.add('hidden');
+      });
+
+      btnChallenge.addEventListener('click', () => {
+        btnChallenge.classList.add('bg-white', 'text-slate-900', 'shadow-sm');
+        btnChallenge.classList.remove('text-slate-600');
+        btnExplore.classList.remove('bg-white', 'text-slate-900', 'shadow-sm');
+        btnExplore.classList.add('text-slate-600');
+        challengeDiv.classList.remove('hidden');
+        exploreDiv.classList.add('hidden');
+      });
+
+      // Pathogen Match Challenge Logic
+      const challengeCases = [
+        {
+          prompt: 'Mycobacterium tuberculosis (microbe that resists macrophage killing)',
+          subset: 'TH1',
+          tf: 'Tbet',
+          cyto: 'IFN-γ'
+        },
+        {
+          prompt: 'Helminth parasites (too large to be phagocytosed)',
+          subset: 'TH2',
+          tf: 'GATA3',
+          cyto: 'IL-4, IL-5, IL-13'
+        },
+        {
+          prompt: 'Klebsiella pneumoniae (extracellular bacteria)',
+          subset: 'TH17',
+          tf: 'RORγt',
+          cyto: 'IL-17, IL-22'
+        },
+        {
+          prompt: 'Candida albicans (fungi targeted by Type 3 immunity)',
+          subset: 'TH17',
+          tf: 'RORγt',
+          cyto: 'IL-17, IL-22'
+        },
+        {
+          prompt: 'Self and microbiome-derived antigens (preventing T-cell activation)',
+          subset: 'Treg',
+          tf: 'N/A in slide',
+          cyto: 'TGF-β, IL-10'
+        },
+        {
+          prompt: 'Nearly all microbes requiring B-cell isotype switching & affinity maturation',
+          subset: 'TFH',
+          tf: 'Bcl-6',
+          cyto: 'IL-21'
+        }
+      ];
+
+      const subsetChoices = ['TH1', 'TH2', 'TH17', 'TFH', 'Treg'];
+      const tfChoices = ['Tbet', 'GATA3', 'RORγt', 'Bcl-6', 'N/A in slide'];
+      const cytoChoices = ['IFN-γ', 'IL-4, IL-5, IL-13', 'IL-17, IL-22', 'IL-21', 'TGF-β, IL-10'];
+
+      let chIndex = 0;
+      let chStreak = 0;
+      let chSelected = { subset: null, tf: null, cyto: null };
+      let chChecked = false;
+
+      const elChPrompt = document.getElementById('challenge-prompt');
+      const elChNum = document.getElementById('challenge-num');
+      const elChTotal = document.getElementById('challenge-total');
+      const elChStreak = document.getElementById('challenge-streak');
+      const elChFeedback = document.getElementById('challenge-feedback');
+      const btnCheckCh = document.getElementById('btn-check-challenge');
+      const btnNextCh = document.getElementById('btn-next-challenge');
+
+      elChTotal.textContent = challengeCases.length;
+
+      function renderChallengeOptions(containerId, list, key) {
+        const container = document.getElementById(containerId);
+        container.innerHTML = list.map(val => {
+          const isSel = chSelected[key] === val;
+          return `
+            <button data-key="${key}" data-val="${val}" class="ch-opt w-full text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold transition-all ${
+              isSel ? 'bg-slate-900 text-white border-slate-900' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+            }">
+              ${val}
+            </button>
+          `;
+        }).join('');
+
+        container.querySelectorAll('.ch-opt').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (chChecked) return;
+            chSelected[key] = btn.getAttribute('data-val');
+            renderChallengeOptions(containerId, list, key);
+          });
+        });
+      }
+
+      function loadChallengeCase() {
+        chSelected = { subset: null, tf: null, cyto: null };
+        chChecked = false;
+        const c = challengeCases[chIndex];
+        elChPrompt.textContent = c.prompt;
+        elChNum.textContent = chIndex + 1;
+        elChFeedback.innerHTML = '';
+        btnCheckCh.classList.remove('hidden');
+        btnNextCh.classList.add('hidden');
+        renderChallengeOptions('challenge-opts-subset', subsetChoices, 'subset');
+        renderChallengeOptions('challenge-opts-tf', tfChoices, 'tf');
+        renderChallengeOptions('challenge-opts-cyto', cytoChoices, 'cyto');
+      }
+
+      btnCheckCh.addEventListener('click', () => {
+        if (!chSelected.subset || !chSelected.tf || !chSelected.cyto) {
+          elChFeedback.innerHTML = '<span class="text-amber-700">Please select an option in all 3 columns before checking.</span>';
+          return;
+        }
+        chChecked = true;
+        const c = challengeCases[chIndex];
+        const isCorrect = chSelected.subset === c.subset && chSelected.tf === c.tf && chSelected.cyto === c.cyto;
+        if (isCorrect) {
+          chStreak++;
+          elChStreak.textContent = chStreak;
+          elChFeedback.innerHTML = '<span class="text-emerald-700 font-bold">Correct! Perfect pathway match.</span>';
+        } else {
+          chStreak = 0;
+          elChStreak.textContent = chStreak;
+          elChFeedback.innerHTML = `<span class="text-rose-700">Not quite. Correct match: <strong>${c.subset}</strong> &bull; <strong>${c.tf}</strong> &bull; <strong>${c.cyto}</strong>.</span>`;
+        }
+        btnCheckCh.classList.add('hidden');
+        btnNextCh.classList.remove('hidden');
+      });
+
+      btnNextCh.addEventListener('click', () => {
+        chIndex = (chIndex + 1) % challengeCases.length;
+        loadChallengeCase();
+      });
+
+      loadChallengeCase();
+
+      /* ---------------------------------------------------------
+       * 3. MODULE 2: EFFECTOR MODULES & MECHANISMS
+       * --------------------------------------------------------- */
+      const sub2Btns = document.querySelectorAll('.sub2-btn');
+      const sub2Panels = document.querySelectorAll('.sub2-panel');
+
+      sub2Btns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = 'sub2-' + btn.getAttribute('data-sub');
+          sub2Btns.forEach(b => {
+            b.classList.remove('bg-slate-900', 'text-white');
+            b.classList.add('bg-slate-100', 'text-slate-700');
+          });
+          btn.classList.add('bg-slate-900', 'text-white');
+          btn.classList.remove('bg-slate-100', 'text-slate-700');
+
+          sub2Panels.forEach(p => p.classList.toggle('hidden', p.id !== target));
+        });
+      });
+
+      // Sequential Steps
+      const seqSteps = [
+        {
+          num: 1,
+          title: 'Local infection, penetration of epithelium',
+          phase: 'Physical Barrier & Antimicrobials',
+          details: 'Wound healing induced. Antimicrobial proteins and peptides, phagocytes, and complement destroy invading microorganisms &rarr; Protection against infection.'
+        },
+        {
+          num: 2,
+          title: 'Local infection of tissues',
+          phase: 'Innate Immunity (Macrophage, Tissue DC)',
+          details: 'Complement activation, phagocyte action, NK cells activated, cytokines and chemokines produced.'
+        },
+        {
+          num: 3,
+          title: 'Lymphatic spread',
+          phase: 'Bridge to Adaptive Immunity',
+          details: 'Dendritic cells migrate to lymph nodes; pathogens trapped and/or phagocytosed in lymphoid tissue; adaptive immunity initiated by migrating dendritic cells.'
+        },
+        {
+          num: 4,
+          title: 'Adaptive immunity',
+          phase: 'Pathogen Clearance',
+          details: 'Infection cleared by specific antibody, T cell-dependent macrophage activation, and/or cytotoxic T cells.'
+        }
+      ];
+
+      let activeStepIdx = 0;
+      const seqGrid = document.getElementById('seq-steps-grid');
+      const seqDetail = document.getElementById('seq-step-detail');
+
+      function renderSeqSteps() {
+        seqGrid.innerHTML = seqSteps.map((st, idx) => {
+          const active = idx === activeStepIdx;
+          return `
+            <button data-idx="${idx}" class="seq-btn text-left p-4 rounded-xl border-2 transition-all ${
+              active ? 'border-slate-900 bg-slate-900 text-white shadow-sm' : 'border-slate-200 bg-white text-slate-700 hover:border-slate-400'
+            }">
+              <div class="text-xs font-bold uppercase tracking-wider ${active ? 'text-slate-300' : 'text-slate-400'}">Step ${st.num}</div>
+              <div class="font-bold text-sm mt-1">${st.title}</div>
+            </button>
+          `;
+        }).join('');
+
+        seqGrid.querySelectorAll('.seq-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeStepIdx = Number(btn.getAttribute('data-idx'));
+            renderSeqSteps();
+          });
+        });
+
+        const cur = seqSteps[activeStepIdx];
+        seqDetail.innerHTML = `
+          <div class="text-xs font-bold uppercase tracking-wider text-blue-700 mb-1">Step ${cur.num} &bull; ${cur.phase}</div>
+          <h4 class="text-base font-bold text-slate-900 mb-2">${cur.title}</h4>
+          <p class="text-sm text-slate-700 leading-relaxed">${cur.details}</p>
+        `;
+      }
+
+      document.getElementById('step-prev').addEventListener('click', () => {
+        activeStepIdx = (activeStepIdx - 1 + seqSteps.length) % seqSteps.length;
+        renderSeqSteps();
+      });
+      document.getElementById('step-next').addEventListener('click', () => {
+        activeStepIdx = (activeStepIdx + 1) % seqSteps.length;
+        renderSeqSteps();
+      });
+      renderSeqSteps();
+
+      // 2-Signal M1 Activation Simulator
+      let sig1On = false;
+      let sig2On = false;
+      const btnSig1 = document.getElementById('toggle-sig1');
+      const btnSig2 = document.getElementById('toggle-sig2');
+      const badgeSig1 = document.getElementById('badge-sig1');
+      const badgeSig2 = document.getElementById('badge-sig2');
+      const m1Status = document.getElementById('m1-sim-status');
+
+      function updateM1Sim() {
+        btnSig1.className = `p-4 rounded-xl border-2 text-left transition-all ${sig1On ? 'border-[#2563eb] bg-blue-50' : 'border-slate-200 bg-slate-50 hover:border-blue-400'}`;
+        badgeSig1.textContent = sig1On ? 'ON' : 'OFF';
+        badgeSig1.className = `px-2 py-0.5 rounded-full text-[11px] font-bold ${sig1On ? 'bg-[#2563eb] text-white' : 'bg-slate-200 text-slate-600'}`;
+
+        btnSig2.className = `p-4 rounded-xl border-2 text-left transition-all ${sig2On ? 'border-[#2563eb] bg-blue-50' : 'border-slate-200 bg-slate-50 hover:border-blue-400'}`;
+        badgeSig2.textContent = sig2On ? 'ON' : 'OFF';
+        badgeSig2.className = `px-2 py-0.5 rounded-full text-[11px] font-bold ${sig2On ? 'bg-[#2563eb] text-white' : 'bg-slate-200 text-slate-600'}`;
+
+        if (sig1On && sig2On) {
+          m1Status.className = 'p-4 rounded-xl bg-blue-600 text-white text-sm transition-all shadow-sm';
+          m1Status.innerHTML = `
+            <div class="font-bold">Status: Activated M1 (Classically Activated) Macrophage!</div>
+            <p class="text-xs text-blue-100 mt-1">Both CD40/CD40L co-stimulation and IFN-&gamma; signaling are active. The M1 macrophage now kills intracellular pathogens (Salmonella, Leishmania, Mycobacterium, Candida).</p>
+          `;
+        } else if (sig1On || sig2On) {
+          m1Status.className = 'p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm transition-all';
+          m1Status.innerHTML = `
+            <div class="font-bold">Status: Partial Signal Only (Not Activated)</div>
+            <p class="text-xs mt-1">Macrophages require BOTH co-stimulation (CD40/CD40L) and soluble mediator (IFN-&gamma;) to activate into M1.</p>
+          `;
+        } else {
+          m1Status.className = 'p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm transition-all';
+          m1Status.innerHTML = `
+            <div class="font-bold">Status: Infected Macrophage (Unactivated)</div>
+            <p class="text-xs mt-1">Intracellular microbes survive inside phagosomes. Provide BOTH Signal 1 (CD40/CD40L) and Signal 2 (IFN-&gamma;) to activate M1 killing.</p>
+          `;
+        }
+      }
+
+      btnSig1.addEventListener('click', () => { sig1On = !sig1On; updateM1Sim(); });
+      btnSig2.addEventListener('click', () => { sig2On = !sig2On; updateM1Sim(); });
+
+      // Reusable Effector Card Grid Builder
+      function buildEffectorCards(containerId, cards, accentHex, revealBtnId) {
+        const container = document.getElementById(containerId);
+        container.innerHTML = cards.map((c, i) => `
+          <div class="eff-card cursor-pointer rounded-xl border border-slate-200 bg-slate-50 hover:bg-white hover:shadow-sm p-4 transition-all" data-open="false">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="px-2.5 py-1 rounded-md text-xs font-bold text-white" style="background-color:${accentHex}">${c.signal}</span>
+              <span class="text-[11px] font-semibold text-slate-400 toggle-hint">Click to reveal</span>
+            </div>
+            <div class="text-sm font-bold text-slate-900">${c.target}</div>
+            <div class="eff-body hidden mt-3 pt-3 border-t border-slate-200 text-xs text-slate-700 leading-relaxed">
+              <strong class="text-slate-900">Outcome:</strong> ${c.outcome}
+            </div>
+          </div>
+        `).join('');
+
+        container.querySelectorAll('.eff-card').forEach(card => {
+          card.addEventListener('click', () => {
+            const body = card.querySelector('.eff-body');
+            const hint = card.querySelector('.toggle-hint');
+            const isOpen = card.getAttribute('data-open') === 'true';
+            card.setAttribute('data-open', String(!isOpen));
+            body.classList.toggle('hidden', isOpen);
+            hint.textContent = isOpen ? 'Click to reveal' : 'Hide';
+          });
+        });
+
+        document.getElementById(revealBtnId).addEventListener('click', () => {
+          container.querySelectorAll('.eff-card').forEach(card => {
+            card.setAttribute('data-open', 'true');
+            card.querySelector('.eff-body').classList.remove('hidden');
+            card.querySelector('.toggle-hint').textContent = 'Hide';
+          });
+        });
+      }
+
+      buildEffectorCards('th1-cards-grid', [
+        { signal: 'IFN-γ + CD40L', target: 'Activate M1 macrophages', outcome: 'Enhances macrophage killing of engulfed intracellular bacteria.' },
+        { signal: 'FasL + LT-β', target: 'Bacteria-laden M1 macrophages', outcome: 'Induces apoptosis of chronically infected cells, releasing bacteria to be destroyed by fresh macrophages.' },
+        { signal: 'IL-2', target: 'Activated naive CD4 & CD8 T cells', outcome: 'Alters balance of TH1 vs TFH to favor TH1; influences differentiation of CD8 CTLs and memory CD8 T cells (skews toward Type 1 immunity).' },
+        { signal: 'IL-3 + GM-CSF', target: 'Bone marrow', outcome: 'Stimulates monocyte differentiation and production in the bone marrow.' },
+        { signal: 'TNF-α + LT-α', target: 'Local blood vessel endothelium', outcome: 'Activates endothelium; increased adhesion molecules facilitate monocyte binding and exit (diapedesis / extravasation) at site of infection.' },
+        { signal: 'CCL2', target: 'Monocytes (Chemotaxis)', outcome: 'Chemoattractant for monocytes, causing macrophages to accumulate at the site of infection.' }
+      ], '#2563eb', 'reveal-all-th1');
+
+      buildEffectorCards('th2-cards-grid', [
+        { signal: 'IL-13', target: 'Epithelium & Goblet cells', outcome: 'Induces epithelial cell repair, increased cell turnover (shedding of parasitized epithelial cells), and mucus secretion (prevents adherence and accelerates loss of parasite).' },
+        { signal: 'IL-13', target: 'Mucosal smooth muscle', outcome: 'Increases mucosal smooth muscle contractility to enhance worm expulsion.' },
+        { signal: 'IL-4 + IL-13', target: 'M2 Macrophages', outcome: 'Recruits & activates M2 macrophages; products of arginase-1 increase smooth muscle contraction and enhance tissue remodeling and repair.' },
+        { signal: 'IL-5', target: 'Eosinophils', outcome: 'Recruits & activates eosinophils to release antimicrobial proteins / MBP (kills parasites) and mediate ADCC using parasite-specific Ig.' },
+        { signal: 'IL-3 + IL-9 + Specific IgE', target: 'Mast cells', outcome: 'Drives mast cell recruitment; specific IgE arms mast cells against helminths; mast cells release histamine, TNF-α, and MMCP to recruit inflammatory cells and remodel mucosa.' }
+      ], '#059669', 'reveal-all-th2');
+
+      buildEffectorCards('th17-cards-grid', [
+        { signal: 'IL-17 + IL-22', target: 'Epithelial cells (AMPs)', outcome: 'Induce antimicrobial peptides for direct killing or growth inhibition of bacteria attached to the epithelium.' },
+        { signal: 'IL-22', target: 'Epithelial cells (Turnover)', outcome: 'Increases epithelial cell turnover (division and shedding), impairing bacterial colonization.' },
+        { signal: 'IL-17', target: 'Stromal & myeloid cells → Bone marrow', outcome: 'Induces G-CSF production, which stimulates neutrophil production in bone marrow to sustain short-lived innate effectors.' },
+        { signal: 'IL-17', target: 'Stromal & epithelial cells (Chemokines)', outcome: 'Induces chemokine production to recruit neutrophils to the site of infection.' },
+        { signal: 'CCL20 (→ CCR6)', target: 'Other TH17 cells', outcome: 'Acts as a chemoattractant for other TH17 cells, increasing recruitment of TH17 cells to the site of infection.' }
+      ], '#d97706', 'reveal-all-th17');
+
+      // Granuloma Interactive Chips
+      const granulomaCells = [
+        { name: 'M. tuberculosis', info: 'Live mycobacteria located in the center of the granuloma; survive phagocytosis and are only partially eliminated by M1.' },
+        { name: 'Apoptotic / Necrotic Infected Macrophage', info: 'Located in the core of the granuloma, contributing to caseous necrosis.' },
+        { name: 'Epithelioid Macrophage', info: 'Differentiated macrophages forming the structural layer surrounding the necrotic center.' },
+        { name: 'Multinucleated Giant Cell', info: 'Characteristic fused macrophage constituent within the tuberculous granuloma.' },
+        { name: 'Foam Cell', info: 'Cellular constituent present within the macrophage layer of the tuberculous granuloma.' },
+        { name: 'Macrophage', info: 'Recruited continuously to contain M. tuberculosis.' },
+        { name: 'T cell (TH1 / IFN-γ)', info: 'Surrounds the macrophage core and produces IFN-γ to keep recruiting and activating M1 macrophages.' },
+        { name: 'B cell', info: 'Lymphocyte constituent in the outer cuff of the tuberculous granuloma.' },
+        { name: 'Dendritic cell', info: 'Antigen-presenting cell constituent within the granuloma.' },
+        { name: 'Neutrophil', info: 'Innate immune cell constituent present in the tuberculous granuloma.' },
+        { name: 'NK cell', info: 'Innate lymphoid constituent present in the tuberculous granuloma.' }
+      ];
+
+      const gChips = document.getElementById('granuloma-chips');
+      const gInfo = document.getElementById('granuloma-info');
+      gChips.innerHTML = granulomaCells.map((gc, idx) => `
+        <button data-idx="${idx}" class="g-chip px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-blue-600 border border-slate-700 text-xs font-semibold text-slate-200 transition-colors">
+          ${gc.name}
+        </button>
+      `).join('');
+
+      gChips.querySelectorAll('.g-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          gChips.querySelectorAll('.g-chip').forEach(b => b.classList.remove('bg-blue-600', 'border-blue-400', 'text-white'));
+          btn.classList.add('bg-blue-600', 'border-blue-400', 'text-white');
+          const item = granulomaCells[Number(btn.getAttribute('data-idx'))];
+          gInfo.innerHTML = `<strong class="text-blue-300">${item.name}:</strong> ${item.info}`;
+        });
+      });
+
+      /* ---------------------------------------------------------
+       * 4. MODULE 3: SIGNALING & INNATE PARALLELS
+       * --------------------------------------------------------- */
+      const il12Btn = document.getElementById('btn-il12');
+      const il23Btn = document.getElementById('btn-il23');
+      const ilDisplay = document.getElementById('il-switcher-display');
+
+      function renderILSwitcher(type) {
+        const is12 = type === 'il12';
+        il12Btn.className = `px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all ${is12 ? 'bg-[#2563eb] text-white shadow-sm' : 'text-slate-600 hover:text-slate-900'}`;
+        il23Btn.className = `px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all ${!is12 ? 'bg-[#d97706] text-white shadow-sm' : 'text-slate-600 hover:text-slate-900'}`;
+
+        const accent = is12 ? '#2563eb' : '#d97706';
+        const data = is12 ? {
+          cytoName: 'IL-12',
+          sharedCyto: 'p40 (IL-12p40)',
+          uniqueCyto: 'p35',
+          sharedRec: 'IL-12R&beta;1',
+          uniqueRec: 'IL-12R&beta;2 (induced by IFNs)',
+          stat: 'STAT4',
+          subset: 'T<sub>H</sub>1 differentiation &amp; maintenance'
+        } : {
+          cytoName: 'IL-23',
+          sharedCyto: 'p40 (IL-12p40)',
+          uniqueCyto: 'p19',
+          sharedRec: 'IL-12R&beta;1',
+          uniqueRec: 'IL-23R (induced by IL-1, IL-6)',
+          stat: 'STAT3',
+          subset: 'T<sub>H</sub>17 differentiation &amp; maintenance'
+        };
+
+        ilDisplay.innerHTML = `
+          <div class="p-4 rounded-xl border-2 bg-slate-50" style="border-color:${accent}">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">1. Cytokine Subunits (${data.cytoName})</div>
+            <div class="space-y-1.5 text-sm">
+              <div><span class="text-slate-500">Shared subunit:</span> <strong class="text-slate-900">${data.sharedCyto}</strong></div>
+              <div><span class="text-slate-500">Unique subunit:</span> <strong style="color:${accent}">${data.uniqueCyto}</strong></div>
+            </div>
+          </div>
+          <div class="p-4 rounded-xl border-2 bg-slate-50" style="border-color:${accent}">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">2. Receptor Subunits</div>
+            <div class="space-y-1.5 text-sm">
+              <div><span class="text-slate-500">Shared subunit:</span> <strong class="text-slate-900">${data.sharedRec}</strong></div>
+              <div><span class="text-slate-500">Unique subunit:</span> <strong style="color:${accent}">${data.uniqueRec}</strong></div>
+            </div>
+          </div>
+          <div class="p-4 rounded-xl border-2 bg-slate-50" style="border-color:${accent}">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">3. Intracellular Signaling</div>
+            <div class="space-y-1.5 text-sm">
+              <div><span class="text-slate-500">STAT activated:</span> <strong style="color:${accent}">${data.stat}</strong></div>
+              <div><span class="text-slate-500">Outcome:</span> <strong class="text-slate-900">${data.subset}</strong></div>
+            </div>
+          </div>
+        `;
+      }
+
+      il12Btn.addEventListener('click', () => renderILSwitcher('il12'));
+      il23Btn.addEventListener('click', () => renderILSwitcher('il23'));
+      renderILSwitcher('il12');
+
+      // ILC Comparison List
+      const ilcRows = [
+        {
+          module: 'Cytotoxic Module',
+          color: '#e11d48',
+          innateTitle: 'NK Cell (Cytotoxic ILC)',
+          innateDesc: 'From NKP + IL-15; activated by IL-12, IL-18/IL-15; <strong>EOMES+, Tbet+</strong>; produces perforin/granzymes, IFN-&gamma;; targets viruses.',
+          adaptiveTitle: 'CD8 CTL',
+          adaptiveDesc: 'Recognizes MHC I:peptide; activated by IL-12, IFN-&alpha;/&beta;; <strong>EOMES+, Tbet+</strong>; produces perforin/granzymes, CD40L, IFN-&gamma;.'
+        },
+        {
+          module: 'Type 1 Module',
+          color: '#2563eb',
+          innateTitle: 'ILC1 (Group 1 ILC)',
+          innateDesc: 'From CHILP/CILCP; activated by IL-12, IL-18; <strong>Tbet+</strong>; produces IFN-&gamma; &rarr; macrophage; targets intracellular bacteria.',
+          adaptiveTitle: 'T<sub>H</sub>1 Cell',
+          adaptiveDesc: 'Recognizes MHC II:peptide; polarized by IL-12, IFN-&gamma; / IFN-&alpha;/&beta;; <strong>Tbet+</strong>; produces IFN-&gamma; &rarr; macrophage.'
+        },
+        {
+          module: 'Type 2 Module',
+          color: '#059669',
+          innateTitle: 'ILC2 (Group 2 ILC)',
+          innateDesc: 'From CHILP; activated by TSLP, IL-33, IL-25 (from tuft/epithelial cells); <strong>GATA3+</strong>; produces IL-5, IL-13 &rarr; eosinophil, mast cell, basophil; targets helminths.',
+          adaptiveTitle: 'T<sub>H</sub>2 Cell',
+          adaptiveDesc: 'Recognizes MHC II:peptide; polarized by IL-4; <strong>GATA3+</strong>; produces IL-4, IL-5, IL-13 &rarr; eosinophil, mast cell, basophil.'
+        },
+        {
+          module: 'Type 3 Module',
+          color: '#d97706',
+          innateTitle: 'ILC3 (Group 3 ILC)',
+          innateDesc: 'From CHILP; activated by IL-23, IL-1/IL-1&beta;; <strong>ROR&gamma;t+, AHR+</strong>; produces IL-17, IL-22 &rarr; neutrophil; targets extracellular bacteria.',
+          adaptiveTitle: 'T<sub>H</sub>17 Cell',
+          adaptiveDesc: 'Recognizes MHC II:peptide; polarized by TGF-&beta;, IL-6, IL-23, IL-1; <strong>ROR&gamma;t+, AHR+</strong>; produces IL-17, IL-22 &rarr; neutrophil.'
+        }
+      ];
+
+      document.getElementById('ilc-comparison-list').innerHTML = ilcRows.map(r => `
+        <div class="rounded-xl border border-slate-200 overflow-hidden">
+          <div class="px-4 py-2 text-xs font-bold uppercase tracking-wider text-white" style="background-color:${r.color}">
+            ${r.module}
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-200 bg-slate-50/50">
+            <div class="p-4">
+              <div class="text-xs font-bold uppercase text-slate-400 mb-1">Innate Counterpart (No TCR / No Ig)</div>
+              <div class="text-sm font-bold text-slate-900 mb-1">${r.innateTitle}</div>
+              <p class="text-xs text-slate-700 leading-relaxed">${r.innateDesc}</p>
+            </div>
+            <div class="p-4">
+              <div class="text-xs font-bold uppercase text-slate-400 mb-1">Adaptive Counterpart (TCR+)</div>
+              <div class="text-sm font-bold text-slate-900 mb-1">${r.adaptiveTitle}</div>
+              <p class="text-xs text-slate-700 leading-relaxed">${r.adaptiveDesc}</p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      /* ---------------------------------------------------------
+       * 5. MODULE 4: CHEMOKINE TRAFFIC NETWORK
+       * --------------------------------------------------------- */
+      const chemokineData = [
+        { name: 'CXCL6, CXCL7, CXCL8', receptor: 'CXCR1', target: 'Neutrophils', cat: 'inflammatory' },
+        { name: 'CXCL5, CXCL1, CXCL2, CXCL3', receptor: 'CXCR2', target: 'Neutrophils', cat: 'inflammatory' },
+        { name: 'CXCL9, CXCL10, CXCL11', receptor: 'CXCR3', target: 'TH1 cells, NK cells, CTLs', cat: 'inflammatory' },
+        { name: 'CXCL13', receptor: 'CXCR5', target: 'TFH cells', cat: 'homeostatic' },
+        { name: 'CCL2, CCL7, CCL8', receptor: 'CCR2', target: 'Monocytes', cat: 'inflammatory' },
+        { name: 'CCL3, CCL4, CCL5', receptor: 'CCR5', target: 'TH1 cells, Monocytes', cat: 'inflammatory' },
+        { name: 'CCL23, CCL14, CCL15, CCL16', receptor: 'CCR1', target: 'Monocytes', cat: 'mixed' },
+        { name: 'CCL11, CCL24, CCL26', receptor: 'CCR3', target: 'Eosinophils, Basophils', cat: 'inflammatory' },
+        { name: 'CCL17, CCL22', receptor: 'CCR4', target: 'TH2 cells', cat: 'mixed' },
+        { name: 'CCL19, CCL21', receptor: 'CCR7', target: 'Naive T cells', cat: 'homeostatic' },
+        { name: 'CCL20', receptor: 'CCR6', target: 'TH17 cells', cat: 'mixed' },
+        { name: 'CCL1', receptor: 'CCR8', target: 'Monocytes, TH2 cells', cat: 'inflammatory' },
+        { name: 'XCL1, XCL2', receptor: 'XCR1', target: 'NK cells', cat: 'mixed' },
+        { name: 'CX3CL1', receptor: 'CX3CR1', target: 'Monocytes, TH1 cells, NK cells, CTLs', cat: 'inflammatory' }
+      ];
+
+      let activeChemFilter = 'all';
+      const chemTbody = document.getElementById('chemokine-table-body');
+      const chemSearch = document.getElementById('chemokine-search');
+
+      function getCatBadge(cat) {
+        if (cat === 'inflammatory') return '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800">Pro-inflammatory</span>';
+        if (cat === 'homeostatic') return '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Homeostatic</span>';
+        return '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Mixed Function</span>';
+      }
+
+      function renderChemokineTable() {
+        const q = chemSearch.value.trim().toLowerCase();
+        const filtered = chemokineData.filter(row => {
+          const matchCat = activeChemFilter === 'all' || row.cat === activeChemFilter;
+          const matchQuery = !q || row.name.toLowerCase().includes(q) || row.receptor.toLowerCase().includes(q) || row.target.toLowerCase().includes(q);
+          return matchCat && matchQuery;
+        });
+
+        if (filtered.length === 0) {
+          chemTbody.innerHTML = '<tr><td colspan="4" class="py-6 text-center text-slate-400 text-sm">No matching chemokines found.</td></tr>';
+          return;
+        }
+
+        chemTbody.innerHTML = filtered.map(row => `
+          <tr class="hover:bg-slate-50 transition-colors">
+            <td class="py-3 px-4 font-bold text-slate-900">${row.name}</td>
+            <td class="py-3 px-4 font-semibold text-slate-700">${row.receptor}</td>
+            <td class="py-3 px-4 text-slate-700">${row.target}</td>
+            <td class="py-3 px-4">${getCatBadge(row.cat)}</td>
+          </tr>
+        `).join('');
+      }
+
+      document.querySelectorAll('.chem-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeChemFilter = btn.getAttribute('data-filter');
+          document.querySelectorAll('.chem-filter-btn').forEach(b => b.classList.remove('ring-2', 'ring-slate-900'));
+          btn.classList.add('ring-2', 'ring-slate-900');
+          renderChemokineTable();
+        });
+      });
+      chemSearch.addEventListener('input', renderChemokineTable);
+      renderChemokineTable();
+
+      /* ---------------------------------------------------------
+       * 6. MODULE 5: SELF-ASSESSMENT QUIZ (12 QUESTIONS)
+       * --------------------------------------------------------- */
+      const quizQuestions = [
+        {
+          q: '1. What antigen-presenting complex do CD4+ T helper cells recognize?',
+          opts: ['Peptide + MHC class I', 'Peptide + MHC class II', 'Free soluble antigen via immunoglobulin', 'Lipids via CD1 only'],
+          ans: 1,
+          exp: 'CD4 T cells recognize peptide presented on MHC class II molecules.'
+        },
+        {
+          q: '2. Which two signals are required from a TH1 cell to classically activate a macrophage into an M1 macrophage?',
+          opts: ['IL-4 and IL-13', 'Co-stimulation (CD40/CD40L) and soluble mediator (IFN-γ)', 'FasL and LT-β', 'IL-17 and G-CSF'],
+          ans: 1,
+          exp: 'Macrophages require 2 signals for M1 activation: co-stimulation (CD40/CD40L) and soluble mediators (IFN-γ binding IFN-γ receptor).'
+        },
+        {
+          q: '3. What is the function of Fas ligand (FasL) and LT-β produced by TH1 cells?',
+          opts: ['Stimulate monocyte production in bone marrow', 'Induce apoptosis of chronically bacteria-laden macrophages so fresh macrophages can destroy released bacteria', 'Increase mucus secretion by goblet cells', 'Recruit other TH17 cells via CCR6'],
+          ans: 1,
+          exp: 'FasL and LT-β induce apoptosis in bacteria-laden M1 macrophages, releasing bacteria to be destroyed by fresh macrophages.'
+        },
+        {
+          q: '4. In a Mycobacterium tuberculosis granuloma, what composes the center of the structure?',
+          opts: ['B cells and plasma cells only', 'Bacteria and apoptotic cells (caseous necrosis)', 'Goblet cells and mucus', 'Basophils and mast cells'],
+          ans: 1,
+          exp: 'The center of the granuloma is composed of bacteria and apoptotic cells (caseous necrosis), causing constant low-level inflammation.'
+        },
+        {
+          q: '5. Which macrophage phenotype is activated by TH2 cells (via IL-4 and IL-13) and expresses arginase-1 to promote tissue remodeling and repair?',
+          opts: ['M1 (classically activated) macrophage', 'M2 (alternatively activated) macrophage', 'Epithelioid macrophage', 'Conventional dendritic cell'],
+          ans: 1,
+          exp: 'M2 (alternatively activated) macrophages are activated by TH2 via IL-4 and IL-13; products of arginase-1 increase smooth muscle contraction and enhance tissue remodeling and repair.'
+        },
+        {
+          q: '6. How does IL-13 produced by TH2 cells assist in helminth expulsion?',
+          opts: ['By inducing apoptosis of infected macrophages', 'By inducing epithelial cell turnover, mucus secretion by goblet cells, and increased smooth muscle contractility', 'By stimulating G-CSF production in the bone marrow', 'By driving B-cell isotype switching to IgG'],
+          ans: 1,
+          exp: 'IL-13 induces epithelial cell repair/turnover, mucus secretion (preventing adherence), and increased mucosal smooth muscle contractility for worm expulsion.'
+        },
+        {
+          q: '7. Why are TH17 cells given their name, and how do they recruit neutrophils and additional TH17 cells?',
+          opts: ['They are the only T cells capable of producing IL-17; they induce G-CSF/chemokines for neutrophils and secrete CCL20 (for CCR6) to recruit TH17 cells', 'They express 17 chemokine receptors; they secrete CCL2', 'They only respond to IL-17; they secrete IL-5', 'They are the only T cells producing IFN-γ; they secrete CXCL13'],
+          ans: 0,
+          exp: 'TH17 cells are the only T cells capable of producing IL-17. IL-17 induces G-CSF and chemokines for neutrophils, while CCL20 recruits other CCR6+ TH17 cells.'
+        },
+        {
+          q: '8. Which cytokine subunit and receptor subunit are shared between IL-12 (TH1) and IL-23 (TH17)?',
+          opts: ['p35 and IL-12Rβ2', 'p19 and IL-23R', 'p40 (IL-12p40) and IL-12Rβ1', 'STAT4 and STAT3'],
+          ans: 2,
+          exp: 'IL-12 (p35/p40) and IL-23 (p19/p40) both share the p40 subunit, and their receptors both share IL-12Rβ1. IL-12 signals via STAT4 (TH1), whereas IL-23 signals via STAT3 (TH17).'
+        },
+        {
+          q: '9. Simultaneous activation of which two intracellular pathways can activate TH cells WITHOUT antigen recognition (TCR-free)?',
+          opts: ['CD40 and FasL', 'STATs and NF-κB', 'Perforin and granzymes', 'G-CSF and GM-CSF'],
+          ans: 1,
+          exp: 'Simultaneous activation of STATs and NF-κB can lead to antigen-independent activation of TH cells (similar to ILCs), potentially allowing rapid reactivation of memory T cells.'
+        },
+        {
+          q: '10. Which statement accurately describes Innate Lymphoid Cells (ILCs)?',
+          opts: ['ILCs express TCRs and recognize MHC II:peptide', 'ILCs do not express TCRs or immunoglobulin; they recognize pathogens via PRRs or are activated by cytokines from innate immune cells', 'ILCs only exist for Type 1 immunity', 'ILCs are identical to B cells'],
+          ans: 1,
+          exp: 'ILCs lack TCRs and immunoglobulin; they parallel T-cell modules (ILC1↔TH1, ILC2↔TH2, ILC3↔TH17) and are activated via PRRs or innate cytokines.'
+        },
+        {
+          q: '11. Which chemokine receptor and homeostatic chemokine gradient retain TFH cells in the follicular zone?',
+          opts: ['CCR7 and CCL19/CCL21', 'CXCR5 and CXCL13 (produced by follicular DCs)', 'CCR6 and CCL20', 'CCR2 and CCL2'],
+          ans: 1,
+          exp: 'TFH cells express CXCR5, allowing them to remain in the follicular zone due to the gradient of CXCL13 produced by follicular DCs.'
+        },
+        {
+          q: '12. Which immune effector module is primarily responsible for eliminating extracellular bacteria (e.g., Klebsiella pneumoniae) and fungi (Candida albicans)?',
+          opts: ['Type 1 immunity (TH1 and macrophages)', 'Type 2 immunity (TH2 and eosinophils)', 'Type 3 immunity (TH17 and neutrophils)', 'Treg immunity (TGF-β and IL-10)'],
+          ans: 2,
+          exp: 'Type 3 immunity (TH17 cells and neutrophils) is primarily involved in eliminating extracellular bacteria and fungi.'
+        }
+      ];
+
+      let qIdx = 0;
+      let qScore = 0;
+      let qAnswered = false;
+
+      const elQCounter = document.getElementById('quiz-q-counter');
+      const elQText = document.getElementById('quiz-question-text');
+      const elQOpts = document.getElementById('quiz-options');
+      const elQExp = document.getElementById('quiz-explanation');
+      const elQNext = document.getElementById('quiz-next-btn');
+      const elQScore = document.getElementById('quiz-score');
+      const elQBar = document.getElementById('quiz-progress-bar');
+      const elQActive = document.getElementById('quiz-active-area');
+      const elQSummary = document.getElementById('quiz-summary-area');
+
+      function loadQuizQuestion() {
+        qAnswered = false;
+        const item = quizQuestions[qIdx];
+        elQCounter.textContent = `Question ${qIdx + 1} of ${quizQuestions.length}`;
+        elQText.textContent = item.q;
+        elQBar.style.width = `${((qIdx + 1) / quizQuestions.length) * 100}%`;
+        elQExp.classList.add('hidden');
+        elQNext.classList.add('hidden');
+        elQNext.textContent = qIdx === quizQuestions.length - 1 ? 'View Final Score →' : 'Next Question →';
+
+        elQOpts.innerHTML = item.opts.map((opt, i) => `
+          <button data-opt="${i}" class="q-opt w-full text-left p-3.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-sm font-medium text-slate-800 transition-all">
+            ${opt}
+          </button>
+        `).join('');
+
+        elQOpts.querySelectorAll('.q-opt').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (qAnswered) return;
+            qAnswered = true;
+            const chosen = Number(btn.getAttribute('data-opt'));
+            const correct = item.ans;
+
+            elQOpts.querySelectorAll('.q-opt').forEach((b, idx) => {
+              b.disabled = true;
+              if (idx === correct) {
+                b.className = 'q-opt w-full text-left p-3.5 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-sm font-bold text-emerald-900';
+              } else if (idx === chosen) {
+                b.className = 'q-opt w-full text-left p-3.5 rounded-xl border-2 border-rose-500 bg-rose-50 text-sm font-semibold text-rose-900';
+              } else {
+                b.className = 'q-opt w-full text-left p-3.5 rounded-xl border border-slate-200 bg-slate-50 text-sm text-slate-400';
+              }
+            });
+
+            if (chosen === correct) {
+              qScore++;
+              elQScore.textContent = qScore;
+              elQExp.className = 'p-4 rounded-xl text-sm leading-relaxed bg-emerald-50 border border-emerald-200 text-emerald-900';
+              elQExp.innerHTML = `<strong>Correct!</strong> ${item.exp}`;
+            } else {
+              elQExp.className = 'p-4 rounded-xl text-sm leading-relaxed bg-rose-50 border border-rose-200 text-rose-900';
+              elQExp.innerHTML = `<strong>Incorrect.</strong> ${item.exp}`;
+            }
+            elQExp.classList.remove('hidden');
+            elQNext.classList.remove('hidden');
+          });
+        });
+      }
+
+      elQNext.addEventListener('click', () => {
+        if (qIdx < quizQuestions.length - 1) {
+          qIdx++;
+          loadQuizQuestion();
+        } else {
+          elQActive.classList.add('hidden');
+          elQSummary.classList.remove('hidden');
+          const pct = Math.round((qScore / quizQuestions.length) * 100);
+          document.getElementById('quiz-final-percent').textContent = `${pct}%`;
+          document.getElementById('quiz-final-message').textContent =
+            `You scored ${qScore} out of ${quizQuestions.length} (${pct}%). Review any missed concepts in Modules 1–4 and retake the quiz to master CD4+ T helper cell biology.`;
+        }
+      });
+
+      document.getElementById('quiz-retake-btn').addEventListener('click', () => {
+        qIdx = 0;
+        qScore = 0;
+        elQScore.textContent = '0';
+        elQSummary.classList.add('hidden');
+        elQActive.classList.remove('hidden');
+        loadQuizQuestion();
+      });
+
+      loadQuizQuestion();
+    })();
+  </script>
+</body>
+</html>
