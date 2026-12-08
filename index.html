@@ -272,6 +272,9 @@
             <!-- Populated by JS -->
           </div>
 
+          <!-- Interactive Immune Response Sketch -->
+          <div id="seq-step-sketch" class="mb-6"></div>
+
           <!-- Active Step Detail -->
           <div id="seq-step-detail" class="rounded-xl bg-slate-50 border border-slate-200 p-5">
             <!-- Populated by JS -->
@@ -1084,6 +1087,7 @@
       let activeStepIdx = 0;
       const seqGrid = document.getElementById('seq-steps-grid');
       const seqDetail = document.getElementById('seq-step-detail');
+      const seqSketch = document.getElementById('seq-step-sketch');
 
       function renderSeqSteps() {
         seqGrid.innerHTML = seqSteps.map((st, idx) => {
@@ -1105,6 +1109,129 @@
           });
         });
 
+        // Render interactive 4-stage immunology sketch
+        const s0 = activeStepIdx === 0;
+        const s1 = activeStepIdx === 1;
+        const s2 = activeStepIdx === 2;
+        const s3 = activeStepIdx === 3;
+
+        seqSketch.innerHTML = `
+          <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3 sm:p-4">
+            <div class="flex items-center justify-between mb-2 px-1">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Visual Overview (Click any stage to inspect)</span>
+              <span class="text-[11px] font-semibold text-blue-700">Active: Stage ${activeStepIdx + 1} of 4</span>
+            </div>
+            <svg viewBox="0 0 920 235" class="w-full h-auto select-none" role="img" aria-label="Sequential steps of the immune response diagram">
+              <defs>
+                <marker id="seq-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
+                </marker>
+              </defs>
+
+              <!-- STAGE 1: EPITHELIAL BARRIER -->
+              <g data-idx="0" class="sketch-stage cursor-pointer" opacity="${s0 ? '1' : '0.62'}">
+                <rect x="10" y="10" width="212" height="215" rx="14" fill="${s0 ? '#eff6ff' : '#ffffff'}" stroke="${s0 ? '#2563eb' : '#cbd5e1'}" stroke-width="${s0 ? '2.5' : '1.5'}" />
+                <text x="116" y="32" text-anchor="middle" font-size="11" font-weight="800" fill="${s0 ? '#1d4ed8' : '#475569'}">1. EPITHELIAL BARRIER</text>
+                <!-- Epithelial cells with breach -->
+                <rect x="24" y="54" width="38" height="26" rx="5" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5" />
+                <rect x="65" y="54" width="36" height="26" rx="5" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5" />
+                <rect x="131" y="54" width="36" height="26" rx="5" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5" />
+                <rect x="170" y="54" width="38" height="26" rx="5" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5" />
+                <text x="116" y="48" text-anchor="middle" font-size="9" font-weight="700" fill="#dc2626">Breach</text>
+                <!-- Invading microbes -->
+                <ellipse cx="116" cy="70" rx="6" ry="10" fill="#e11d48" />
+                <ellipse cx="106" cy="96" rx="6" ry="10" transform="rotate(-20 106 96)" fill="#e11d48" />
+                <ellipse cx="128" cy="104" rx="6" ry="10" transform="rotate(25 128 104)" fill="#e11d48" />
+                <!-- Antimicrobial peptides & complement -->
+                <circle cx="84" cy="116" r="4" fill="#2563eb" />
+                <circle cx="148" cy="118" r="4" fill="#2563eb" />
+                <circle cx="96" cy="134" r="4" fill="#059669" />
+                <circle cx="138" cy="136" r="4" fill="#059669" />
+                <text x="116" y="156" text-anchor="middle" font-size="10" font-weight="700" fill="#1e293b">AMPs + Complement</text>
+                <text x="116" y="188" text-anchor="middle" font-size="10" fill="#475569">Wound healing induced</text>
+                <text x="116" y="204" text-anchor="middle" font-size="10" fill="#475569">First-line microbe destruction</text>
+              </g>
+
+              <line x1="224" y1="117" x2="236" y2="117" stroke="#64748b" stroke-width="2" marker-end="url(#seq-arrow)" />
+
+              <!-- STAGE 2: LOCAL TISSUE INNATE IMMUNITY -->
+              <g data-idx="1" class="sketch-stage cursor-pointer" opacity="${s1 ? '1' : '0.62'}">
+                <rect x="239" y="10" width="212" height="215" rx="14" fill="${s1 ? '#eff6ff' : '#ffffff'}" stroke="${s1 ? '#2563eb' : '#cbd5e1'}" stroke-width="${s1 ? '2.5' : '1.5'}" />
+                <text x="345" y="32" text-anchor="middle" font-size="11" font-weight="800" fill="${s1 ? '#1d4ed8' : '#475569'}">2. INNATE TISSUE RESPONSE</text>
+                <!-- Macrophage phagocytosing -->
+                <circle cx="294" cy="96" r="26" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+                <ellipse cx="303" cy="94" rx="5" ry="8" fill="#e11d48" />
+                <text x="288" y="100" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">MΦ</text>
+                <!-- NK Cell -->
+                <circle cx="394" cy="82" r="20" fill="#ffe4e6" stroke="#e11d48" stroke-width="2" />
+                <text x="394" y="86" text-anchor="middle" font-size="11" font-weight="800" fill="#9f1239">NK</text>
+                <!-- Tissue Dendritic Cell -->
+                <polygon points="362,114 369,127 384,125 374,137 384,149 369,147 362,160 355,147 340,149 350,137 340,125 355,127" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8" />
+                <text x="362" y="140" text-anchor="middle" font-size="10" font-weight="800" fill="#5b21b6">DC</text>
+                <!-- Cytokine waves -->
+                <circle cx="332" cy="112" r="3" fill="#d97706" />
+                <circle cx="342" cy="104" r="3" fill="#d97706" />
+                <circle cx="326" cy="124" r="3" fill="#d97706" />
+                <text x="345" y="188" text-anchor="middle" font-size="10" fill="#475569">Phagocytes &amp; NK activated</text>
+                <text x="345" y="204" text-anchor="middle" font-size="10" fill="#475569">Cytokines &amp; chemokines</text>
+              </g>
+
+              <line x1="453" y1="117" x2="465" y2="117" stroke="#64748b" stroke-width="2" marker-end="url(#seq-arrow)" />
+
+              <!-- STAGE 3: LYMPHATIC SPREAD -->
+              <g data-idx="2" class="sketch-stage cursor-pointer" opacity="${s2 ? '1' : '0.62'}">
+                <rect x="468" y="10" width="212" height="215" rx="14" fill="${s2 ? '#eff6ff' : '#ffffff'}" stroke="${s2 ? '#2563eb' : '#cbd5e1'}" stroke-width="${s2 ? '2.5' : '1.5'}" />
+                <text x="574" y="32" text-anchor="middle" font-size="11" font-weight="800" fill="${s2 ? '#1d4ed8' : '#475569'}">3. LYMPHATIC SPREAD</text>
+                <!-- Lymphatic Vessel -->
+                <path d="M 482 94 L 566 94" stroke="#0d9488" stroke-width="2.5" stroke-dasharray="5 3" />
+                <path d="M 482 128 L 566 128" stroke="#0d9488" stroke-width="2.5" stroke-dasharray="5 3" />
+                <text x="520" y="86" text-anchor="middle" font-size="9" font-weight="700" fill="#0f766e">Lymph Vessel</text>
+                <!-- Migrating DC -->
+                <circle cx="516" cy="111" r="13" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8" />
+                <text x="516" y="114" text-anchor="middle" font-size="9" font-weight="800" fill="#5b21b6">DC</text>
+                <line x1="533" y1="111" x2="556" y2="111" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#seq-arrow)" />
+                <!-- Lymph Node -->
+                <ellipse cx="618" cy="111" rx="40" ry="48" fill="#f1f5f9" stroke="#475569" stroke-width="2" />
+                <circle cx="612" cy="96" r="11" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2" />
+                <circle cx="630" cy="118" r="11" fill="#d1fae5" stroke="#059669" stroke-width="1.2" />
+                <text x="618" y="170" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">Lymph Node</text>
+                <text x="574" y="188" text-anchor="middle" font-size="10" fill="#475569">DC migrates to lymph node</text>
+                <text x="574" y="204" text-anchor="middle" font-size="10" fill="#475569">Initiates adaptive immunity</text>
+              </g>
+
+              <line x1="682" y1="117" x2="694" y2="117" stroke="#64748b" stroke-width="2" marker-end="url(#seq-arrow)" />
+
+              <!-- STAGE 4: ADAPTIVE IMMUNITY -->
+              <g data-idx="3" class="sketch-stage cursor-pointer" opacity="${s3 ? '1' : '0.62'}">
+                <rect x="697" y="10" width="212" height="215" rx="14" fill="${s3 ? '#eff6ff' : '#ffffff'}" stroke="${s3 ? '#2563eb' : '#cbd5e1'}" stroke-width="${s3 ? '2.5' : '1.5'}" />
+                <text x="803" y="32" text-anchor="middle" font-size="11" font-weight="800" fill="${s3 ? '#1d4ed8' : '#475569'}">4. ADAPTIVE CLEARANCE</text>
+                <!-- Y-shaped Antibodies -->
+                <path d="M 724 64 L 732 74 L 740 64 M 732 74 L 732 88" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" />
+                <path d="M 748 76 L 756 86 L 764 76 M 756 86 L 756 100" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" />
+                <text x="742" y="114" text-anchor="middle" font-size="9" font-weight="700" fill="#1d4ed8">Antibodies</text>
+                <!-- TH Cell activating Macrophage -->
+                <circle cx="798" cy="112" r="20" fill="#d1fae5" stroke="#059669" stroke-width="2" />
+                <text x="798" y="116" text-anchor="middle" font-size="10" font-weight="800" fill="#065f46">TH</text>
+                <line x1="818" y1="104" x2="836" y2="94" stroke="#059669" stroke-width="1.8" marker-end="url(#seq-arrow)" />
+                <circle cx="862" cy="84" r="21" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+                <text x="862" y="88" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">M1</text>
+                <!-- Cytotoxic T Cell -->
+                <circle cx="858" cy="142" r="19" fill="#ffe4e6" stroke="#e11d48" stroke-width="2" />
+                <text x="858" y="146" text-anchor="middle" font-size="10" font-weight="800" fill="#9f1239">CTL</text>
+                <text x="803" y="188" text-anchor="middle" font-size="10" fill="#475569">Specific Ab &amp; TH-activated M1</text>
+                <text x="803" y="204" text-anchor="middle" font-size="10" fill="#475569">Cytotoxic T cells clear pathogen</text>
+              </g>
+            </svg>
+          </div>
+        `;
+
+        seqSketch.querySelectorAll('.sketch-stage').forEach(stage => {
+          stage.addEventListener('click', () => {
+            activeStepIdx = Number(stage.getAttribute('data-idx'));
+            renderSeqSteps();
+          });
+        });
+
         const cur = seqSteps[activeStepIdx];
         seqDetail.innerHTML = `
           <div class="text-xs font-bold uppercase tracking-wider text-blue-700 mb-1">Step ${cur.num} &bull; ${cur.phase}</div>
@@ -1112,7 +1239,6 @@
           <p class="text-sm text-slate-700 leading-relaxed">${cur.details}</p>
         `;
       }
-
       document.getElementById('step-prev').addEventListener('click', () => {
         activeStepIdx = (activeStepIdx - 1 + seqSteps.length) % seqSteps.length;
         renderSeqSteps();
